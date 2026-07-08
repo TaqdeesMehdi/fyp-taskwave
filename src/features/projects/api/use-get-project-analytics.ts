@@ -5,9 +5,12 @@ import { client } from "@/lib/rpc";
 
 interface UseGetProjectAnalyticsProps {
   projectId: string;
-};
+}
 
-export type ProjectAnalyticsResponseType = InferResponseType<typeof client.api.projects[":projectId"]["analytics"]["$get"], 200>;
+export type ProjectAnalyticsResponseType = InferResponseType<
+  (typeof client.api.projects)[":projectId"]["analytics"]["$get"],
+  200
+>;
 
 export const useGetProjectAnalytics = ({
   projectId,
@@ -15,7 +18,9 @@ export const useGetProjectAnalytics = ({
   const query = useQuery({
     queryKey: ["project-analytics", projectId],
     queryFn: async () => {
-      const response = await client.api.projects[":projectId"]["analytics"].$get({
+      const response = await client.api.projects[":projectId"][
+        "analytics"
+      ].$get({
         param: { projectId },
       });
 
@@ -27,6 +32,9 @@ export const useGetProjectAnalytics = ({
 
       return data;
     },
+    refetchInterval: 5000,
+    refetchIntervalInBackground: true,
+    refetchOnWindowFocus: true,
   });
 
   return query;

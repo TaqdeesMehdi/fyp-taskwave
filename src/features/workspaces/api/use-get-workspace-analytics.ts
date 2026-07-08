@@ -5,9 +5,12 @@ import { client } from "@/lib/rpc";
 
 interface UseGetWorkspaceAnalyticsProps {
   workspaceId: string;
-};
+}
 
-export type WorkspaceAnalyticsResponseType = InferResponseType<typeof client.api.workspaces[":workspaceId"]["analytics"]["$get"], 200>;
+export type WorkspaceAnalyticsResponseType = InferResponseType<
+  (typeof client.api.workspaces)[":workspaceId"]["analytics"]["$get"],
+  200
+>;
 
 export const useGetWorkspaceAnalytics = ({
   workspaceId,
@@ -15,7 +18,9 @@ export const useGetWorkspaceAnalytics = ({
   const query = useQuery({
     queryKey: ["workspace-analytics", workspaceId],
     queryFn: async () => {
-      const response = await client.api.workspaces[":workspaceId"]["analytics"].$get({
+      const response = await client.api.workspaces[":workspaceId"][
+        "analytics"
+      ].$get({
         param: { workspaceId },
       });
 
@@ -27,6 +32,9 @@ export const useGetWorkspaceAnalytics = ({
 
       return data;
     },
+    refetchInterval: 5000,
+    refetchIntervalInBackground: true,
+    refetchOnWindowFocus: true,
   });
 
   return query;

@@ -11,7 +11,7 @@ interface UseGetTasksProps {
   search?: string | null;
   assigneeId?: string | null;
   dueDate?: string | null;
-};
+}
 
 export const useGetTasks = ({
   workspaceId,
@@ -19,7 +19,7 @@ export const useGetTasks = ({
   status,
   search,
   assigneeId,
-  dueDate
+  dueDate,
 }: UseGetTasksProps) => {
   const query = useQuery({
     queryKey: [
@@ -51,6 +51,9 @@ export const useGetTasks = ({
 
       return data;
     },
+    refetchInterval: 5000,
+    refetchIntervalInBackground: true,
+    refetchOnWindowFocus: true,
   });
 
   return query;
